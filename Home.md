@@ -6,6 +6,14 @@ Mobile dig-and-build dungeon management prototype, original IP (inspired by, not
 - **Repo:** https://github.com/zoutbot-cpu/the-keepers-domain
 - **Design docs:** [project-brief.md](https://github.com/zoutbot-cpu/the-keepers-domain/blob/main/Docs/project-brief.md), [design-doc.md](https://github.com/zoutbot-cpu/the-keepers-domain/blob/main/Docs/design-doc.md)
 
+## Wiki pages
+
+Release notes (below) for what's new; these pages for the game itself, one topic each — same list as the sidebar.
+
+**Creatures:** [Overview](Creatures) · [Imp](Imp) · [Gremlin](Gremlin) · [Warlock](Warlock) · [Maze Rattler](Maze-Rattler) · [Bean Counter](Bean-Counter) · [Elf](Elf)
+
+**Systems:** [Rooms](Rooms) · [Lair](Lair) · [Throne Room](Throne-Room) · [Terrain](Terrain) · [Grid, Jobs & Economy](Grid-Jobs-Economy) · [Level Designer](Level-Designer)
+
 ---
 
 ## Latest release: "Furnished Rooms" — v0.0005
