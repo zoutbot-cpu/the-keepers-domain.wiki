@@ -8,7 +8,40 @@ Mobile dig-and-build dungeon management prototype, original IP (inspired by, not
 
 ---
 
-## Latest release: "Graphical Start" — v0.0004
+## Latest release: "Furnished Rooms" — v0.0005
+
+Four of the nine room types now have real dungeon_pack furniture and floor art instead of primitive-colored cubes, and two long-standing placeholder names got renamed to match: **Chaos Core → Throne Room**, **Bacon Beacon → Tavern**.
+
+### Furnished rooms (dungeon_pack)
+
+- **Lair** — a real 4-piece carpet autotile set (center/edge/outside-corner pieces, rotated per tile based on which side of the room's footprint it touches) replaces the old flat nested-square look; a real bed prop sits on claimed tiles instead of a flat-colored "nest" shape.
+- **Training Room** — a real tatami floor texture and a real training dummy mesh (post/crossbar/target), falling back to the old primitive dummy if the mesh prop hasn't been built locally yet.
+- **Library** — a real parquet floor texture and a real bookcase module (17 individually colored book spines) placed once per bookcase-row tile, non-uniformly scaled to read as a connected run of shelving instead of one stretched primitive box.
+- **Tavern** (renamed from Bacon Beacon) — a real wood floor texture, a real "bacon beacon machine" prop replacing the old primitive dais+tubes shrine, and a new decorative bar-counter prop. Bacon storage was also reworked: all of a room's bacon now lives in **one shared pool at the shrine** (the "tank") instead of a separate counter per storage tile, so the floor no longer shows a number on every tile.
+- All five new meshes are built from source art already in the repo via a one-time Editor step — **Tools → DungeonPack → Setup Props** — until that's run locally, each falls back gracefully (a primitive shape, or nothing extra) rather than showing broken art.
+- Treasury, Slime Hatchery, Jail, Conversion Class, and Bridge are still primitive-cube placeholders, same as all six creature types.
+
+### Renames
+
+- **Chaos Core → Throne Room** — class, save-data structure kind, and every UI/code reference renamed. No save-format risk (structures aren't identified by string prefix).
+- **Bacon Beacon → Tavern** — class, room-ID prefix (`BaconBeacon_` → `Tavern_`), and every UI/code reference renamed. A `level1.json` saved before this rename still loads its Tavern room correctly — a legacy prefix alias, not a silent data loss.
+
+### Also this pass
+
+- The wall-selection yellow outline now shows in Mine and Reinforce build modes too, not just Inspect/View mode.
+
+### Known gaps / unverified guesses going into the next pass
+
+- Several v0.0005 furniture placements were set without an in-Editor render to confirm against: the Lair carpet's rotation-per-side, the Library bookcase's non-uniform scale, the Tavern bar counter's position, and the Tavern tank label's float height. Expect to nudge at least one of these.
+- No live creature agent (Impling/Gremlin/Warlock/Maze Rattler/Bean Counter/Elf) carries an owner/player field yet — ownership tracking is tile/Level-Designer-only so far, which is fine for the current single-player-only prototype but blocks real multiplayer.
+- Reassigning a Structure's (Throne Room/Portal) owner in Edit mode updates the saved data but doesn't yet retint the throne visual live.
+- Bridge is still the one room type excluded from the room-reconstruction path — a saved Bridge tile still loads as a flat placeholder cube.
+- No "delete a room" tool in the Level Designer yet.
+- Only the very first "Start Game" run auto-saves itself as `level1` — there's no in-play "save my current game" flow yet.
+
+---
+
+## Previous release: "Graphical Start" — v0.0004
 
 The biggest single jump the project has had: most of the dungeon is no longer flat-colored primitive cubes, and the game now plays on a persistent, editable map instead of a fresh random one every launch.
 
