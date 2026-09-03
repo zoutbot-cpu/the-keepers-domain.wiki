@@ -4,7 +4,9 @@ A separate menu bar for authoring multiplayer-aware levels — player slots/colo
 
 ## Real room decoration, not placeholder cubes
 
-Placing a room in the Level Designer (interactively, or loading a save) builds the **exact same real room decoration** gameplay's own room managers build — carpet, nest, bookcases, dummies, coop, shrine, bench, pit/fence, see [[Rooms]] — instead of a flat placeholder-colored cube. A shared `IRestorableRoomManager`/`RestoreRoom` path, implemented by all 8 non-Bridge room managers, is wired into the Level Designer with gold costs disabled and background simulation (Slime breeding, auto-reinforce scanning) turned off, so editing a level never silently runs gameplay behavior in the background.
+Placing a room in the Level Designer (interactively, or loading a save) builds the **exact same real room decoration** gameplay's own room managers build — carpet, nest, bookcases, dummies, coop, shrine, bench, pit/fence, see [[Rooms]] — instead of a flat placeholder-colored cube. A shared `IRestorableRoomManager`/`RestoreRoom` path, implemented by all nine room managers (Bridge included), is wired into the Level Designer with gold costs disabled and background simulation (Slime breeding, auto-reinforce scanning, Lava-bridge decay) turned off, so editing a level never silently runs gameplay behavior in the background.
+
+The Rooms menu drags out a rectangle for the eight rectangular room types. **Bridge** isn't a rectangle, so it's a Map Design menu tool instead (`MapDesignTool.Bridge`): paint it — single-tap or drag — over any Water/Lava tile and that tile becomes a real bridge tile (plank mesh, owned by the owner selector's pick), no line-lock or adjacency rule since you're authoring finished state. It round-trips through save/load like every other room.
 
 ## Ownership
 
@@ -24,5 +26,4 @@ In practice: open the Level Designer, edit the starting dungeon (or `level1` spe
 
 ## Known gaps
 
-- **No Bridge authoring tool.** `BridgeManager` implements `IRestorableRoomManager` now, so a *saved* bridge tile reconstructs correctly (real plank mesh, not a placeholder). But there's no Bridge tool in the toolbar — a bridge is a painted line, not a rectangle drag — so a bridge tile can only reach a save via a hand-authored `level1.json`.
 - Only the very first "Start Game" run auto-saves itself as `level1` — there's no in-play "save my current game" flow yet.
