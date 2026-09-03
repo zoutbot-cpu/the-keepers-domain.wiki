@@ -71,7 +71,7 @@ Four of the nine room types now have real dungeon_pack furniture and floor art i
 - Several v0.0005 furniture placements were set without an in-Editor render to confirm against: the Lair carpet's rotation-per-side, the Library bookcase's non-uniform scale, the Tavern bar counter's position, and the Tavern tank label's float height. Expect to nudge at least one of these.
 - ~~No live creature agent carries an owner/player field yet — ownership tracking is tile/Level-Designer-only so far.~~ **Done in v0.0006** — every live creature carries `Creature.OwnerId` now (see [[Multiplayer]]).
 - Reassigning a Structure's (Throne Room/Portal) owner in Edit mode updates the saved data but doesn't yet retint the throne visual live.
-- Bridge is still the one room type excluded from the room-reconstruction path — a saved Bridge tile still loads as a flat placeholder cube.
+- ~~Bridge is still the one room type excluded from the room-reconstruction path — a saved Bridge tile still loads as a flat placeholder cube.~~ **Reconstruction added later** — `BridgeManager` implements `IRestorableRoomManager` now; a saved bridge tile rebuilds as a real plank mesh. (Still no Bridge authoring tool in the [[Level Designer]].)
 - No "delete a room" tool in the Level Designer yet.
 - Only the very first "Start Game" run auto-saves itself as `level1` — there's no in-play "save my current game" flow yet.
 
@@ -110,7 +110,7 @@ In practice: open the Level Designer, edit the starting dungeon (or `level1` spe
 
 - ~~No live creature agent carries an owner/player field yet — ownership tracking is tile/Level-Designer-only so far.~~ **Done in v0.0006** — every live creature carries `Creature.OwnerId` now (see [[Multiplayer]]).
 - Reassigning a Structure's (Chaos Core/Portal) owner in Edit mode updates the saved data but doesn't yet retint the throne visual live.
-- Bridge is still the one room type excluded from the new room-reconstruction path — a saved Bridge tile still loads as a flat placeholder cube.
+- ~~Bridge is still the one room type excluded from the new room-reconstruction path — a saved Bridge tile still loads as a flat placeholder cube.~~ **Reconstruction added later** (see above).
 - No "delete a room" tool in the Level Designer yet.
 - Only the very first "Start Game" run auto-saves itself as `level1` — there's no in-play "save my current game" flow yet.
 

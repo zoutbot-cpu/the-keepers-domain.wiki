@@ -24,5 +24,5 @@ In practice: open the Level Designer, edit the starting dungeon (or `level1` spe
 
 ## Known gaps
 
-- Bridge is still the one room type excluded from the room-reconstruction path — a saved Bridge tile still loads as a flat placeholder cube.
+- **No Bridge authoring tool.** `BridgeManager` implements `IRestorableRoomManager` now, so a *saved* bridge tile reconstructs correctly (real plank mesh, not a placeholder). But there's no Bridge tool in the toolbar — a bridge is a painted line, not a rectangle drag — so a bridge tile can only reach a save via a hand-authored `level1.json`.
 - Only the very first "Start Game" run auto-saves itself as `level1` — there's no in-play "save my current game" flow yet.
