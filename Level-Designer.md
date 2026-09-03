@@ -12,6 +12,10 @@ Per-tile ownership covers Reinforced walls too, not just Claimed floor, with a l
 
 As of v0.0006, live creature agents carry an owner too (`Creature.OwnerId`) — the Level Designer's saved creature markers already carried `OwnerId`, and it now round-trips into the live agent on load (see [[Multiplayer#creature-ownership]]). Known gap that remains: reassigning a Structure's ([[Throne Room|Throne-Room]]/Portal) owner in Edit mode updates the saved data but doesn't yet retint the throne visual live.
 
+## Remove mode
+
+A sixth tool category alongside Edit mode: tap any already-placed wall, terrain tile, floor, room, structure, or creature to **delete** it (`SetRemoveMode` / `RemoveAt`). A room or structure takes its whole footprint back to plain Rock; a lone tile just resets. Not mirrored, no undo — same as every other destructive editor action.
+
 ## The persistent starting level
 
 **"Start Game" loads a persistent `level1` save if one exists** instead of generating a fresh random map every launch (`GameBootstrap.StartGame`/`BuildWorld(LevelData)`) — real gameplay room managers, job board, and creature spawners reconstruct the saved map, including creatures as actual live agents (not the Level Designer's inert placement markers). Procedural generation still exists and runs automatically on a first-ever install (auto-saving its own output as `level1`), but from then on the Level Designer is how you shape what "Start Game" plays.
@@ -21,5 +25,4 @@ In practice: open the Level Designer, edit the starting dungeon (or `level1` spe
 ## Known gaps
 
 - Bridge is still the one room type excluded from the room-reconstruction path — a saved Bridge tile still loads as a flat placeholder cube.
-- No "delete a room" tool yet — rooms can be placed and reassigned, not yet removed.
 - Only the very first "Start Game" run auto-saves itself as `level1` — there's no in-play "save my current game" flow yet.

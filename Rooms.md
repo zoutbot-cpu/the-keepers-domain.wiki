@@ -82,6 +82,7 @@ Where jailed creatures get lectured out of existence — a Bean Counter periodic
 
 - Hard 4x5 minimum footprint (either orientation). 20 gold per tile.
 - A bench structure sits on every OTHER interior column (Library's own bookcase algorithm, axis-swapped) — aisle columns between benches stay walkable. One wall board with a procedural broccoli icon sits on the room's east ring column, purely cosmetic.
+- **The one room still on primitive-cube art** — every other room got real dungeon_pack meshes/textures by v0.0006. May be reworked before it gets real art.
 - **Torment** (`ConversionClassManager.TryTormentRandomPrisoner`, triggered by a Bean Counter partway through a lecture session): pulls one random prisoner out of any Jail, then rolls a per-creature-kind chance to join. All placeholder, unbalanced numbers:
   - **Evil alignment** (Gremlin/Warlock/Maze Rattler/Elf — the only alignment anything can have today): Gremlin 80% join, Warlock 30% join, Maze Rattler 55% join, anything else (including Elf) 50% join. On success it rejoins the domain as a fresh instance of its own kind. On failure it transforms into an [[Elf]] instead.
   - **Good alignment**: real, correct code, but nothing in the game can produce a Good creature yet, so this branch never actually fires today. On success it would rejoin like any Evil success; on failure it "explodes into gold coins" instead (50 gold per level, deposited to the Treasury).

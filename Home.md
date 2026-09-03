@@ -18,7 +18,7 @@ Release notes (below) for what's new; these pages for the game itself, one topic
 
 ## Latest release: "Creature Combat" — v0.0007
 
-The first creature-vs-creature fighting pass — **built and compiling, but not yet balance-tested** (written without an Editor session, so numbers and edge cases need a live pass). Full detail: **[[Combat]]**.
+The first creature-vs-creature fighting pass — **first playtested 2026-09-03**: the core fight loop works (both keepers engage across any claimed floor), numbers still untuned, **jailing flagged for polish**. Full detail: **[[Combat]]**.
 
 - **Keeper stances** — each keeper holds a directional stance toward every other: **Aggressive** (default), **Neutral**, or **Friendly** (`StanceRegistry`). Combat only actually happens on a multi-keeper level, since every keeper is hard-Aggressive to every other and there's no stance UI yet.
 - **`Combatant`** — a composed component on every creature (like Hunger/Happiness): throttled aggro scan (a new 5-tile radius stat, gated by a line-of-sight grid trace), nearest single target, chase-to-a-tile-beside-and-hold, melee on the `1/Attackspeed` cadence, `Armor` as flat reduction, `Lifesteal`, combat exp (+1/dmg dealt, +0.5/taken), assist/alarm broadcast, and break-off rules (HP ≤ 20% flee to Throne, hunger, bad mood, grabbed, or chasing >7 tiles from where the fight started).
@@ -39,6 +39,8 @@ Splits the single-player gameplay stack into **one per keeper**. This is the *sy
 - On a multi-keeper level each roster's reinforced-wall orbs, health rings, and claimed floor render in that player's own color.
 - A **debug player switcher** (bottom bar, or number keys 1–9) repoints input, the grab hand, the HUD, and the camera at any keeper's stack; the view opens on the local player's Throne Room. Gameplay stays single-player — the switcher is a testing aid.
 - Per-keeper territory growth, auto-reinforce sweep, room-placement eligibility, and population caps; room IDs minted in disjoint per-owner bands so one keeper selling a room can't tear down another's tiles.
+- Also quietly shipped: **real dungeon_pack art for Treasury, Slime Hatchery, Jail, and Bridge** (floor textures + prop meshes), leaving [[Conversion Class|Rooms#conversion-class]] the only room still on primitive cubes.
+- The [[Level Designer]] gained a **Remove mode** — delete any placed tile/wall/room/structure/creature.
 
 ---
 
@@ -53,7 +55,7 @@ Four of the nine room types now have real dungeon_pack furniture and floor art i
 - **Library** — a real parquet floor texture and a real bookcase module (17 individually colored book spines) placed once per bookcase-row tile, non-uniformly scaled to read as a connected run of shelving instead of one stretched primitive box.
 - **Tavern** (renamed from Bacon Beacon) — a real wood floor texture, a real "bacon beacon machine" prop replacing the old primitive dais+tubes shrine, and a new decorative bar-counter prop. Bacon storage was also reworked: all of a room's bacon now lives in **one shared pool at the shrine** (the "tank") instead of a separate counter per storage tile, so the floor no longer shows a number on every tile.
 - All five new meshes are built from source art already in the repo via a one-time Editor step — **Tools → DungeonPack → Setup Props** — until that's run locally, each falls back gracefully (a primitive shape, or nothing extra) rather than showing broken art.
-- Treasury, Slime Hatchery, Jail, Conversion Class, and Bridge are still primitive-cube placeholders, same as all six creature types.
+- Treasury, Slime Hatchery, Jail, Conversion Class, and Bridge were still primitive-cube placeholders at this point (all but Conversion Class got real art in v0.0006 — see above), same as all six creature types.
 
 ### Renames
 

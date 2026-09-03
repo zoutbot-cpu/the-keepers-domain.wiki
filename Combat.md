@@ -2,7 +2,7 @@
 
 The first creature-vs-creature fighting system (v0.0007). It generalizes the wall/room-attacking mechanic [[Happiness|Creatures#happiness]] already uses (Strength/Attackspeed-driven hits) into fighting between live creatures, and adds everything that only matters once two creatures can hurt each other: who counts as an enemy, target acquisition, breaking off, and what happens to the loser.
 
-**Built and compiling, but not yet playtested** — it was written without an Editor session, so numbers and edge cases need a live balance pass. Every value below is a placeholder.
+**First playtested 2026-09-03** — the core fight loop holds up (both keepers engage across any claimed floor; the fight → faint → haul chain runs), but the numbers are untuned and **jailing was flagged as rough** (capture flow / prisoner handling — deferred). Every value below is still a placeholder.
 
 Because every keeper defaults to **Aggressive** toward every other and there's no stance UI yet, combat only actually happens on a **multi-keeper level** — reached today via the [[debug player switcher|Multiplayer#local-player--debug-switcher]], until an AI opponent or real netcode exists.
 
