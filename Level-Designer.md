@@ -14,7 +14,7 @@ As of v0.0006, live creature agents carry an owner too (`Creature.OwnerId`) — 
 
 ## Remove mode
 
-A sixth tool category alongside Edit mode: tap any already-placed wall, terrain tile, floor, room, structure, or creature to **delete** it (`SetRemoveMode` / `RemoveAt`). A room or structure takes its whole footprint back to plain Rock; a lone tile just resets. Not mirrored, no undo — same as every other destructive editor action.
+A sixth tool category alongside Edit mode: tap any already-placed wall, terrain tile, floor, room, structure, or creature to **delete** it (`SetRemoveMode` / `RemoveAt`). A room or structure takes its whole footprint back to plain Rock — regardless of which player owns it (deleting is an authoring action, so it isn't blocked by the gameplay "can't sell a rival's room" guard); a lone tile just resets. Not mirrored, no undo — same as every other destructive editor action.
 
 ## The persistent starting level
 
