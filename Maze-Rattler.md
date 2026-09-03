@@ -8,6 +8,10 @@ A placeholder capsule copied straight from [[Gremlin]]'s shape and stat block, c
 
 Same as Gremlin (80 HP, Movespeed 3.5, Strength 15, Attackspeed 0.8) — no design-brief values of its own exist yet, so this reuses Gremlin's placeholders rather than inventing new numbers.
 
+## Combat
+
+Carries a `Combatant` like every creature (v0.0007) — fights hostile creatures per its keeper's [[stance|Combat#keeper-stances]], on the `1/Attackspeed` melee cadence. At 0 HP it faints into a draggable [[downed body|Combat#downed-bodies-and-defeat]] rather than dying. Combat only fires on a multi-keeper level. See [[Combat]].
+
 ## Joining
 
 Joins via the Portal's pool, seeded with 5 to start. Join requirements (all must hold, on top of pool availability):

@@ -10,7 +10,7 @@ Placing a room in the Level Designer (interactively, or loading a save) builds t
 
 Per-tile ownership covers Reinforced walls too, not just Claimed floor, with a live color refresh the moment a player's color is changed (previously required a reload). An **Edit mode** lets you tap an already-placed tile, wall, room, structure, or creature and reassign which player it belongs to.
 
-Known gap: no live creature agent carries an owner/player field yet (ownership tracking is tile/Level-Designer-only so far), and reassigning a Structure's ([[Throne Room|Throne-Room]]/Portal) owner in Edit mode updates the saved data but doesn't yet retint the throne visual live. Both are fine for the current single-player-only prototype, both block real multiplayer.
+As of v0.0006, live creature agents carry an owner too (`Creature.OwnerId`) — the Level Designer's saved creature markers already carried `OwnerId`, and it now round-trips into the live agent on load (see [[Multiplayer#creature-ownership]]). Known gap that remains: reassigning a Structure's ([[Throne Room|Throne-Room]]/Portal) owner in Edit mode updates the saved data but doesn't yet retint the throne visual live.
 
 ## The persistent starting level
 

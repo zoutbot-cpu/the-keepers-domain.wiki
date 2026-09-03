@@ -13,7 +13,9 @@ Shared rules every creature in the game is built on, before getting into any ind
 
 ## Core stats
 
-Every creature has HP, HP regen, Mana, mana regen, Strength, Movespeed, Attackspeed, Intelligence, Craftmanship, Armor, and Lifesteal. All of these scale up with level. The exact per-level scaling curve is TBD per stat (likely differs by creature — e.g. an Imp scales Strength/Craftmanship more than Intelligence).
+Every creature has HP, HP regen, Mana, mana regen, Strength, Movespeed, Attackspeed, Intelligence, Craftmanship, Armor, and Lifesteal, plus an **aggro radius** (5 tiles for everyone to start — see [[Combat]]). All of these scale up with level. The exact per-level scaling curve is TBD per stat (likely differs by creature — e.g. an Imp scales Strength/Craftmanship more than Intelligence).
+
+Every creature also carries an **owner** (`Creature.OwnerId`) — see [Ownership](#ownership) below.
 
 ## Leveling
 
@@ -32,9 +34,30 @@ Each Portal owns a pool of available creatures to recruit, depending on the map 
 
 Every creature (Imps included) gets a random name at spawn, kept for its whole life — see `Assets/Scripts/Creatures/CreatureNames.cs`. Each race has its own pool of 50 names, picked once in `Awake` and never re-rolled: Imp names lean short and goblin-ish, Gremlin names lean short and sneaky/feral, Warlock names lean long and mystical (one of the 50 Warlock names is "Tim," mixed in among the grandiose ones, per request). Displayed as `"{name} #{Id}"` (e.g. "Snig #3") so two creatures rolling the same name still read as distinct.
 
+## Ownership
+
+Every live creature belongs to a player — `Creature.OwnerId`, the same int player index tiles and Reinforced walls use (0 is the implicit single player in ordinary gameplay; `DungeonGrid.OwnerColors` maps it to a color). Set once from each agent's `Initialize` via `Creature.SetOwner` (the agent builds its `Creature` in `Awake`, before the owner is known, so it can't be a constructor argument).
+
+- Recruits (Portal pool), Imp summons, and [[Conversion Class|Rooms#conversion-class]] outcomes all default to the acting keeper (owner 0 in a single-player game).
+- Save/load round-trips it: `LevelCreatureData.OwnerId` is written from `Creature.OwnerId` and restored into the live agent, instead of the old hard-coded 0.
+- Added in v0.0006 — before this, only tiles and walls carried an owner. See [[Multiplayer]] for the per-keeper systems built on top.
+
+### Health / owner ring
+
+A flat "donut" at each creature's feet (`CreatureHealthRing`, built from primitive cubes like `DungeonGrid.BuildHolyGroundStar`) that doubles as the ownership marker and the health bar:
+
+- **8 equal segments**, each worth `MaxHP / 8`. `ceil(HP / MaxHP × 8)` segments are lit.
+- Dark-gray track always visible underneath; lit segments fill with the owner's color (`DungeonGrid.GetOwnerColor`).
+- The ring GameObject isn't parented to the (variably-scaled) capsule — it follows the creature's X/Z at a fixed floor Y each frame so it stays flat on the ground.
+- With [[Combat]] now able to lower HP, the segments drain in a fight. The [[Throne Room|Throne-Room]] carries a scaled-up version, hidden while at full HP.
+
+## Combat
+
+Every creature carries a composed **`Combatant`** (same pattern as Hunger/Pay/Happiness) — aggro scan, target acquisition, melee, break-off rules, and downed-body handling. It generalizes the Strength/Attackspeed wall-attack the [Happiness](#happiness) tiers already use into fighting between live creatures. Combat only actually happens on a multi-keeper level (every keeper is hard-Aggressive to every other, no stance UI yet). Full detail: **[[Combat]]**.
+
 ## Inspecting a creature
 
-View mode's tap-to-inspect (`TileInteractionController.Inspect`) shows every stat/property a creature has: name, current task/state, position, full stat block (`Creature.DescribeStats()`), and creature-specific extras — carried Gold/Mana Crystals/Slimes for an Imp; Hunger/Pay/Happiness for anything else.
+View mode's tap-to-inspect (`TileInteractionController.Inspect`) shows every stat/property a creature has: name, **owner** (`Player {OwnerId + 1}`), current task/state, position, full stat block (`Creature.DescribeStats()`), and creature-specific extras — carried Gold/Mana Crystals/Slimes for an Imp; Hunger/Pay/Happiness for anything else.
 
 ## Hunger
 

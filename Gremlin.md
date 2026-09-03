@@ -8,6 +8,10 @@ A small, thin, green-blue-ish humanoid — visual is a placeholder capsule ("a g
 
 80 HP, Movespeed 3.5, Strength 15, Attackspeed 0.8 — all placeholders (no design-brief values exist yet), just enough to make movement and the Unhappy/Angry attack behavior work. Every other stat sits at 0 — Gremlin has no crafting behavior yet to consume them.
 
+## Combat
+
+Carries a `Combatant` like every creature (v0.0007) — fights hostile creatures per its keeper's [[stance|Combat#keeper-stances]], on the same Strength/Attackspeed cadence that drives its Unhappy/Angry wall-attacks. At 0 HP it faints into a draggable [[downed body|Combat#downed-bodies-and-defeat]] rather than dying. Combat only fires on a multi-keeper level. See [[Combat]].
+
 ## Joining
 
 Joins via the Portal's pool, seeded with 10 to start — recruiting spawns it at the Portal's own coord. Join requirements (all must hold, on top of pool availability):

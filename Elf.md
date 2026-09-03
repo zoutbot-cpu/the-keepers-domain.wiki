@@ -8,6 +8,10 @@ A placeholder capsule, pale sickly green and noticeably smaller than every other
 
 20 HP, Movespeed 3, Strength 4, Attackspeed 0.5 — well below [[Gremlin]]'s own placeholder stats in every dimension, "weak" per the brief.
 
+## Combat
+
+Carries a `Combatant` like every creature (v0.0007), but at 20 HP and Strength 4 it's the flimsiest fighter in the game — it faints into a draggable [[downed body|Combat#downed-bodies-and-defeat]] almost immediately. Combat only fires on a multi-keeper level. See [[Combat]].
+
 ## Joining
 
 None — an Elf can't be recruited, only created (see [[Conversion Class|Rooms#conversion-class]]'s torment outcome table).

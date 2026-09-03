@@ -8,6 +8,10 @@ A placeholder capsule like every other creature's, colored sickly yellow-green, 
 
 50 HP, Movespeed 2.2, Strength 6, Attackspeed 0.5 — a preacher, not a brawler, deliberately weaker/slower than [[Gremlin]]'s own numbers. Every other stat sits at 0 until a system exists to consume them.
 
+## Combat
+
+Carries a `Combatant` like every creature (v0.0007), but with a preacher's stat block it's a poor fighter — fights per its keeper's [[stance|Combat#keeper-stances]] if forced. At 0 HP it faints into a draggable [[downed body|Combat#downed-bodies-and-defeat]] rather than dying. Combat only fires on a multi-keeper level. See [[Combat]].
+
 ## Joining
 
 Joins via the Portal's pool, seeded with 5 to start. Join requirements (all must hold, on top of pool availability):

@@ -9,6 +9,10 @@
 
 Dig, claim, reinforce, and build jobs are ranked the same way (nearest-by-travel-distance) but as four separate pools, each with its own candidate-gathering and validity rules — `BuilderJobBoard.TryClaimNearestJob` walks a reorderable priority list (`Dig`, `Reinforce`, `Build`, `Claim` by default) and fully depletes whichever kind comes first before even looking at the next one. Digging can also be paused outright — implings already mid-dig keep going, but no new dig job gets assigned while paused.
 
+Room-tile repair is a fifth pool (`RepairRoom`, auto-queued, non-cancelable, defaults just below Dig). And as of v0.0007 an Imp checks two [[combat|Combat]] carry jobs — **Rescue Ally** and **Capture Enemy** — *before* any board job at all; they're handled Imp-side (`ImplingAgent.TrySeekJob`) rather than as board `JobKind`s because a downed body is a moving target the coord-keyed board can't track.
+
+On a multi-keeper level each keeper has its **own** job board and the shared grid's dig/claim/reinforce/build/room-damage events carry the acting owner, so a board only ever works its own keeper's jobs — see [[Multiplayer]].
+
 ## Resources
 
 Some Rock tiles are resource veins instead of plain wall, scattered at level-gen with low, independent odds per tile:

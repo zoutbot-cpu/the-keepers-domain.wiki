@@ -12,11 +12,37 @@ Release notes (below) for what's new; these pages for the game itself, one topic
 
 **Creatures:** [Overview](Creatures) · [Imp](Imp) · [Gremlin](Gremlin) · [Warlock](Warlock) · [Maze Rattler](Maze-Rattler) · [Bean Counter](Bean-Counter) · [Elf](Elf)
 
-**Systems:** [Rooms](Rooms) · [Lair](Lair) · [Throne Room](Throne-Room) · [Terrain](Terrain) · [Grid, Jobs & Economy](Grid-Jobs-Economy) · [Level Designer](Level-Designer)
+**Systems:** [Combat](Combat) · [Multiplayer](Multiplayer) · [Rooms](Rooms) · [Lair](Lair) · [Throne Room](Throne-Room) · [Terrain](Terrain) · [Grid, Jobs & Economy](Grid-Jobs-Economy) · [Level Designer](Level-Designer)
 
 ---
 
-## Latest release: "Furnished Rooms" — v0.0005
+## Latest release: "Creature Combat" — v0.0007
+
+The first creature-vs-creature fighting pass — **built and compiling, but not yet balance-tested** (written without an Editor session, so numbers and edge cases need a live pass). Full detail: **[[Combat]]**.
+
+- **Keeper stances** — each keeper holds a directional stance toward every other: **Aggressive** (default), **Neutral**, or **Friendly** (`StanceRegistry`). Combat only actually happens on a multi-keeper level, since every keeper is hard-Aggressive to every other and there's no stance UI yet.
+- **`Combatant`** — a composed component on every creature (like Hunger/Happiness): throttled aggro scan (a new 5-tile radius stat, gated by a line-of-sight grid trace), nearest single target, chase-to-a-tile-beside-and-hold, melee on the `1/Attackspeed` cadence, `Armor` as flat reduction, `Lifesteal`, combat exp (+1/dmg dealt, +0.5/taken), assist/alarm broadcast, and break-off rules (HP ≤ 20% flee to Throne, hunger, bad mood, grabbed, or chasing >7 tiles from where the fight started).
+- **Downed bodies** — a creature at 0 HP **faints** rather than dies: it drops as a draggable body (10%-MaxHP "finish" buffer, comes to on its own after 60s). A friendly Imp hauls it to a Lair to recover; an enemy Imp hauls it to a Jail; the Grab hand can carry bodies too. **Permadeath** only on a deliberate finish (off-by-default "Finish off enemies" Setting) or a Lava/Chasm drop.
+- **Imps** flee every hostile except enemy Imps, and run two new top-priority jobs: **Rescue Ally** and **Capture Enemy**.
+- **The Throne Room is now attackable** — 1000 HP, +10/sec regen, with a health "foot-circle" that only shows when it's hurt. **No lose-condition** on it hitting 0 yet.
+- Every combat hit is logged and keeper-tagged (`[P1]` / `[P2]`).
+
+---
+
+## Previous release: "Multiplayer Basics" — v0.0006
+
+Splits the single-player gameplay stack into **one per keeper**. This is the *systems* half of multiplayer — **no netcode**, **no opponent AI**. Full detail: **[[Multiplayer]]**.
+
+- Every player in a loaded roster gets its own **`KeeperContext`**: job board, Portal + recruit pools, Throne Room mana pool, nine room managers (Treasury holds that keeper's gold), and six creature spawners — all on the one shared grid.
+- **Every live creature carries an owner now** (`Creature.OwnerId`), not just tiles and walls — closing the gap flagged through v0.0005. Recruits/summons/conversions default to the acting keeper; save/load round-trips it.
+- A new **health / owner ring** at every creature's feet: 8 segments (each `MaxHP / 8`), dark-gray track, lit segments filled in the owner's color. Doubles as the ownership marker and (now that combat exists) a live health bar.
+- On a multi-keeper level each roster's reinforced-wall orbs, health rings, and claimed floor render in that player's own color.
+- A **debug player switcher** (bottom bar, or number keys 1–9) repoints input, the grab hand, the HUD, and the camera at any keeper's stack; the view opens on the local player's Throne Room. Gameplay stays single-player — the switcher is a testing aid.
+- Per-keeper territory growth, auto-reinforce sweep, room-placement eligibility, and population caps; room IDs minted in disjoint per-owner bands so one keeper selling a room can't tear down another's tiles.
+
+---
+
+## Earlier release: "Furnished Rooms" — v0.0005
 
 Four of the nine room types now have real dungeon_pack furniture and floor art instead of primitive-colored cubes, and two long-standing placeholder names got renamed to match: **Chaos Core → Throne Room**, **Bacon Beacon → Tavern**.
 
@@ -41,7 +67,7 @@ Four of the nine room types now have real dungeon_pack furniture and floor art i
 ### Known gaps / unverified guesses going into the next pass
 
 - Several v0.0005 furniture placements were set without an in-Editor render to confirm against: the Lair carpet's rotation-per-side, the Library bookcase's non-uniform scale, the Tavern bar counter's position, and the Tavern tank label's float height. Expect to nudge at least one of these.
-- No live creature agent (Impling/Gremlin/Warlock/Maze Rattler/Bean Counter/Elf) carries an owner/player field yet — ownership tracking is tile/Level-Designer-only so far, which is fine for the current single-player-only prototype but blocks real multiplayer.
+- ~~No live creature agent carries an owner/player field yet — ownership tracking is tile/Level-Designer-only so far.~~ **Done in v0.0006** — every live creature carries `Creature.OwnerId` now (see [[Multiplayer]]).
 - Reassigning a Structure's (Throne Room/Portal) owner in Edit mode updates the saved data but doesn't yet retint the throne visual live.
 - Bridge is still the one room type excluded from the room-reconstruction path — a saved Bridge tile still loads as a flat placeholder cube.
 - No "delete a room" tool in the Level Designer yet.
@@ -49,7 +75,7 @@ Four of the nine room types now have real dungeon_pack furniture and floor art i
 
 ---
 
-## Previous release: "Graphical Start" — v0.0004
+## Earlier release: "Graphical Start" — v0.0004
 
 The biggest single jump the project has had: most of the dungeon is no longer flat-colored primitive cubes, and the game now plays on a persistent, editable map instead of a fresh random one every launch.
 
@@ -80,7 +106,7 @@ In practice: open the Level Designer, edit the starting dungeon (or `level1` spe
 
 ### Known gaps going into the next pass
 
-- No live creature agent (Impling/Gremlin/Warlock/Maze Rattler/Bean Counter/Elf) carries an owner/player field yet — ownership tracking is tile/Level-Designer-only so far, which is fine for the current single-player-only prototype but blocks real multiplayer.
+- ~~No live creature agent carries an owner/player field yet — ownership tracking is tile/Level-Designer-only so far.~~ **Done in v0.0006** — every live creature carries `Creature.OwnerId` now (see [[Multiplayer]]).
 - Reassigning a Structure's (Chaos Core/Portal) owner in Edit mode updates the saved data but doesn't yet retint the throne visual live.
 - Bridge is still the one room type excluded from the new room-reconstruction path — a saved Bridge tile still loads as a flat placeholder cube.
 - No "delete a room" tool in the Level Designer yet.

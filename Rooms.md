@@ -14,6 +14,8 @@ Nine room types, all placed like Lair (drag a footprint) unless noted otherwise,
 
 Most room types merge cleanly when a new placement, dragged directly against an existing room of the same type, would together still form a clean rectangle — the room's internal structure (shrine, bookcases, dummies, fence, ...) recenters/recomputes for the new overall shape rather than the extension just sitting there as plain floor. A drag that doesn't complete a rectangle with any single existing room of that type (an L-shape, or not touching one at all) just places its own separate room instead.
 
+As of v0.0006 every keeper has its **own** set of the nine room managers (see [[Multiplayer]]) — a keeper can only sell its own rooms; room IDs are minted in disjoint per-owner bands so one keeper's Sell can never tear down another's tiles. A hostile creature destroying an enemy room routes through the owning keeper's manager.
+
 ## Selling
 
 Selling refunds gold: each cleared tile pays back that room type's own cost-per-tile (e.g. selling 4 Lair tiles refunds 4×5=20 gold), deposited into the Treasury the same way spending charges it — into whatever tiles have room, no particular order. If the Treasury has nowhere to put it, the excess is simply lost rather than blocking the sale. A sold room's own *stored* contents (Treasury gold, Tavern bacon, Jail prisoners) are separately lost, not refunded — only the placement cost comes back.
@@ -66,7 +68,12 @@ Storage for defeated creatures the player wishes to keep — a pit sunk into the
 
 - Hard 5x5 minimum footprint. 20 gold per tile. Unlike every other room, a Jail's footprint doesn't need to be pre-dug — placing it on undug Rock digs and claims those tiles as part of placement itself.
 - The pit is inset exactly 1 tile from every edge of the room's own footprint, sunk one full grid level below the surrounding ground (render-only — walkability never looks at Y position).
-- **Capture**: dropping a carried Gremlin/Warlock/Maze Rattler/Elf onto a pit tile via the Grab hand imprisons it — the live creature is destroyed and becomes inert `JailedPrisoner` data (creature kind, name, level, an alignment flag, which pit tile it's held on) until [Conversion Class](#conversion-class)'s Bean Counter processes it. Impling and Bean Counter itself can't be jailed. A full or unreachable Jail just falls through to a normal drop-in-place instead of blocking the gesture.
+- **Capture** happens three ways now:
+  - Dropping a carried *live* Gremlin/Warlock/Maze Rattler/Elf onto a pit tile via the Grab hand — the creature is destroyed and becomes inert `JailedPrisoner` data (kind, name, level, alignment flag, pit tile) shown as a tiny gray blob.
+  - An **Imp hauling a knocked-out enemy** in (the Capture Enemy job — see [[Combat]]), or the Grab hand dropping a *[[downed body|Combat#downed-bodies-and-defeat]]* on a pit tile — here the creature's own capsule stays parked in the pit as the prisoner instead of a blob.
+  - Impling and Bean Counter itself can't be jailed. A full or unreachable Jail falls through to a normal drop-in-place.
+- A held prisoner **self-heals** while jailed: an instant **+10% MaxHP** on entry, then **+5% MaxHP/min**, visible on its health ring.
+- The `JailedPrisoner` bookkeeping and the Jail → Conversion Class pipeline are the same regardless of which capture path was used.
 - Selling a Jail that's holding prisoners loses them, same as everything else stored in a room.
 
 ## Conversion Class

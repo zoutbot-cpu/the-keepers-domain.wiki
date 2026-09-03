@@ -8,6 +8,10 @@ A placeholder capsule like Gremlin's, colored dark purple, until a real model ex
 
 60 HP, Movespeed 2.5, Strength 10, Attackspeed 0.6 — all placeholders, weaker/slower than [[Gremlin]]'s to read as a heavier caster-type. Every other stat sits at 0, same as Gremlin, until a system exists to consume them.
 
+## Combat
+
+Carries a `Combatant` like every creature (v0.0007) — fights hostile creatures per its keeper's [[stance|Combat#keeper-stances]], on the `1/Attackspeed` melee cadence. At 0 HP it faints into a draggable [[downed body|Combat#downed-bodies-and-defeat]] rather than dying. Combat only fires on a multi-keeper level. See [[Combat]].
+
 ## Joining
 
 Joins via the Portal's pool, seeded with 10 to start. Join requirements (all must hold, on top of pool availability):

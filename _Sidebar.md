@@ -10,6 +10,8 @@
 - [Elf](Elf)
 
 **Systems**
+- [Combat](Combat)
+- [Multiplayer](Multiplayer)
 - [Rooms](Rooms)
 - [Lair](Lair)
 - [Throne Room](Throne-Room)
