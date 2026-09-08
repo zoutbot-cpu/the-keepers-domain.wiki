@@ -54,6 +54,7 @@ Host Game / Join Game open a **lobby** (Netcode for GameObjects 2.13.2 over a Un
 - `NetGame` is the session-lifetime networked object: a one-shot tile snapshot to each joining client (throttled — a one-frame full-grid dump overflows a real Relay send window), then per-tile deltas off `DungeonGrid.TileChanged`. `KeeperNetState` mirrors each keeper's gold / mana / bacon / Throne HP + claim/repair job counts for the client HUD.
 - Client **actions** round-trip as server RPCs: queue/cancel dig, summon impling, reinforce, sell, recruit, paint bridge, dev terrain, toggle dig-pause / auto-reinforce.
 - `Tools > Quick Build` produces a zipped Win64 tester build; `level1` is packaged in the build so every client starts from the same 96×96 map. **Host and client must run builds from the same commit** — protocol skew shows up as a size-mismatch on join.
+- The lobby's **Procedural** map option now runs the [[Map Generation|Map-Generation]] pass for the connected player count (`BuildHostGame`) — a fair, symmetric, seed-based N-keeper map. Previously it built a single-keeper `BuildWorld(null)` world.
 
 ### Client read-only panels
 

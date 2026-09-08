@@ -12,7 +12,7 @@ Release notes (below) for what's new; these pages for the game itself, one topic
 
 **Creatures:** [Overview](Creatures) · [Imp](Imp) · [Gremlin](Gremlin) · [Warlock](Warlock) · [Maze Rattler](Maze-Rattler) · [Bean Counter](Bean-Counter) · [Elf](Elf)
 
-**Systems:** [Combat](Combat) · [Multiplayer](Multiplayer) · [Rooms](Rooms) · [Lair](Lair) · [Throne Room](Throne-Room) · [Terrain](Terrain) · [Grid, Jobs & Economy](Grid-Jobs-Economy) · [Saving a game](Saving) · [Level Designer](Level-Designer)
+**Systems:** [Combat](Combat) · [Multiplayer](Multiplayer) · [Rooms](Rooms) · [Lair](Lair) · [Throne Room](Throne-Room) · [Terrain](Terrain) · [Grid, Jobs & Economy](Grid-Jobs-Economy) · [Saving a game](Saving) · [Level Designer](Level-Designer) · [Map Generation](Map-Generation)
 
 ---
 
@@ -25,6 +25,20 @@ Two builds now **connect over the internet**. Full detail: **[[Multiplayer#onlin
 - Client actions round-trip as server RPCs: queue/cancel dig, summon impling, reinforce, sell, recruit, paint bridge.
 - `Tools > Quick Build` drops a zipped Win64 tester build; `level1` is packaged so all clients share the same 96×96 map.
 - **Combat and the full simulation are still host-only** — that's a later milestone (M3).
+
+---
+
+## 2026-09-08 — seed-based map generator
+
+A **fair, seed-reproducible map generator** — `MapGenerator.Generate(MapGenSettings)` builds a `LevelData` (so it rides the existing loaded-level path). Full detail: **[[Map Generation|Map-Generation]]**.
+
+- **Per player:** a [[Throne Room|Throne-Room]] with an attached Portal Room, plus a minimal domain (3×3 Treasury, 4×4 Lair, 4 Imps).
+- **Layout is a grid-aligned rotation of one local template** — 2 players mirror east/west, 3–4 take the map corners.
+- **Resources equal by construction** — a seeded vein bag is rolled once in the local frame and only committed where valid for *every* player's transform, so gold/mana yields match exactly (balanced ~2400 gold ≈ ~2400 mana per player).
+- Reachable from **Main Menu → "Skirmish (generated)"**, the **multiplayer lobby's Procedural map** (now an N-keeper map, was single-keeper), and the **[[Level Designer]]'s "Generate Map" button** (seed + Randomize).
+- Not generated yet: terrain features, the other four economy rooms, fauna, props.
+
+*(offline-compile-clean; not yet Editor/MP-verified)*
 
 ---
 

@@ -19,7 +19,7 @@ Territory grows into a **rival's** claimed floor as well as into unclaimed groun
 
 ## Resources
 
-Some Rock tiles are resource veins instead of plain wall, scattered at level-gen with low, independent odds per tile:
+Some Rock tiles are resource veins instead of plain wall. On the from-scratch single-player map they're scattered with low, independent odds per tile; the seed-based [[Map Generation|Map-Generation]] pass instead places an equal, symmetric set per keeper. The three vein types:
 - **Gold Wall** — 200 HP, gold-tinted with scattered gold-nugget decoration.
 - **Regenerating Gold Wall** — 1000 HP, regenerates 15 HP after any hit that doesn't finish it off (nets only 5 HP of real progress per hit at the default 20 HP/hit — slow, not infinite, since regen only fires on a hit that leaves the wall standing).
 - **Mana Crystal Wall** — 100 HP, blue-teal colored, no decoration.

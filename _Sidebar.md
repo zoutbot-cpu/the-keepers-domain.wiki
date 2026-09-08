@@ -19,6 +19,7 @@
 - [Grid, Jobs & Economy](Grid-Jobs-Economy)
 - [Saving a game](Saving)
 - [Level Designer](Level-Designer)
+- [Map Generation](Map-Generation)
 
 **Links**
 - [Dev status](https://zoutbot-cpu.github.io/the-keepers-domain/)

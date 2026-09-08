@@ -18,6 +18,10 @@ As of v0.0006, live creature agents carry an owner too (`Creature.OwnerId`) — 
 
 A sixth tool category alongside Edit mode: tap any already-placed wall, terrain tile, floor, room, structure, or creature to **delete** it (`SetRemoveMode` / `RemoveAt`). A room or structure takes its whole footprint back to plain Rock — regardless of which player owns it (deleting is an authoring action, so it isn't blocked by the gameplay "can't sell a rival's room" guard); a lone tile just resets. Not mirrored, no undo — same as every other destructive editor action.
 
+## Generate Map
+
+The Level Properties screen (player count / map size, shown before the editor opens) has a **seed field** (with a Randomize button) and a **"Generate Map"** button. It runs the [[Map Generation|Map-Generation]] pass at the chosen size and player count and loads the result straight into the editor — Throne + Portal + a minimal domain per player, a symmetric layout, and a fair resource scatter — ready to inspect, tweak, and save under its own name (then played via the lobby's map picker, or exported as `level1`).
+
 ## The persistent starting level
 
 **"Start Game" loads the bundled `level1` template** — real gameplay room managers, job board, and creature spawners reconstruct it, including creatures as actual live agents (not the Level Designer's inert placement markers). Procedural generation still runs on a truly first-ever install with no bundled map (auto-saving its output as `level1`), but otherwise the Level Designer is how you shape what "Start Game" plays: edit the starting dungeon (or `level1` specifically), save, and that's what it plays from then on.
