@@ -13,7 +13,7 @@ Shared rules every creature in the game is built on, before getting into any ind
 
 ## Core stats
 
-Every creature has HP, HP regen, Mana, mana regen, Strength, Movespeed, Attackspeed, Intelligence, Craftmanship, Armor, and Lifesteal, plus an **aggro radius** (5 tiles for everyone to start — see [[Combat]]). All of these scale up with level. The exact per-level scaling curve is TBD per stat (likely differs by creature — e.g. an Imp scales Strength/Craftmanship more than Intelligence).
+Every creature has HP, HP regen, Mana, mana regen, Strength, Movespeed, Attackspeed, Intelligence, Craftmanship, Armor, and Lifesteal, plus an **aggro radius** (5 tiles for everyone to start — see [[Combat]]). HP / HP-regen / Strength / Movespeed / Attackspeed / Armor scale with level via a **per-creature `_growthPerLevel` block** — hand-differentiated now, not one shared ratio (2026-09-08): the Warlock grows slower in melee, the Bean Counter and Elf slower still, the [[Maze Rattler|Maze-Rattler]] trades HP growth for the fastest speed scaling. Armor still reaches +1 by level 10 for everyone. All the numbers are unbalanced placeholders. Mana / Intelligence / Craftmanship / Lifesteal don't grow — nothing consumes them yet.
 
 Every creature also carries an **owner** (`Creature.OwnerId`) — see [Ownership](#ownership) below.
 
@@ -53,11 +53,13 @@ A flat "donut" at each creature's feet (`CreatureHealthRing`, built from primiti
 
 ## Combat
 
-Every creature carries a composed **`Combatant`** (same pattern as Hunger/Pay/Happiness) — aggro scan, target acquisition, melee, break-off rules, and downed-body handling. It generalizes the Strength/Attackspeed wall-attack the [Happiness](#happiness) tiers already use into fighting between live creatures. Combat only actually happens on a multi-keeper level (every keeper is hard-Aggressive to every other, no stance UI yet). Full detail: **[[Combat]]**.
+Every creature carries a composed **`Combatant`** (same pattern as Hunger/Pay/Happiness) — aggro scan, target acquisition, melee, break-off rules, and downed-body handling. It generalizes the Strength/Attackspeed wall-attack the [Happiness](#happiness) tiers already use into fighting between live creatures. Combat happens on a multi-keeper level, per each keeper's [[stance|Combat#keeper-stances]] (editable in the Settings menu now). Full detail: **[[Combat]]**.
+
+Every creature also carries a composed **`GridMover`** (2026-09-08) — the shared A*-route walker (`PlanPathTo` / `MoveAlongPathThen` / `Replan`), extracted from the ~1500 lines of byte-identical copies each agent used to hold. `Combatant` still keeps its own path/move copy (its waypoints are all cell centres); folding that in is the last piece of the netcode movement prerequisite.
 
 ## Inspecting a creature
 
-View mode's tap-to-inspect (`TileInteractionController.Inspect`) shows every stat/property a creature has: name, **owner** (`Player {OwnerId + 1}`), current task/state, position, full stat block (`Creature.DescribeStats()`), and creature-specific extras — carried Gold/Mana Crystals/Slimes for an Imp; Hunger/Pay/Happiness for anything else.
+View mode's tap-to-inspect (`TileInteractionController.Inspect`) shows every stat/property a creature has: name, **owner** (`Player {OwnerId + 1}`), current task/state, position, full stat block (`Creature.DescribeStats()`), and creature-specific extras — carried Gold/Mana Crystals/Slimes for an Imp; Hunger/Pay/Happiness for anything else. On a networked **client** the real agents run host-side, so Inspect (and the Creatures panel) fall back to the replicated `CreatureNetView` ghost — species, owner, level, HP, and a coarse activity bucket (Idle / Moving / Working / Hauling / Fighting / Fleeing / Leaving / Down); name and precise task aren't replicated. See [[Multiplayer#client-read-only-panels]].
 
 ## Hunger
 

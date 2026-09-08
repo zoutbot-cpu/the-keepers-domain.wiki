@@ -20,10 +20,6 @@ A sixth tool category alongside Edit mode: tap any already-placed wall, terrain 
 
 ## The persistent starting level
 
-**"Start Game" loads a persistent `level1` save if one exists** instead of generating a fresh random map every launch (`GameBootstrap.StartGame`/`BuildWorld(LevelData)`) — real gameplay room managers, job board, and creature spawners reconstruct the saved map, including creatures as actual live agents (not the Level Designer's inert placement markers). Procedural generation still exists and runs automatically on a first-ever install (auto-saving its own output as `level1`), but from then on the Level Designer is how you shape what "Start Game" plays.
+**"Start Game" loads the bundled `level1` template** — real gameplay room managers, job board, and creature spawners reconstruct it, including creatures as actual live agents (not the Level Designer's inert placement markers). Procedural generation still runs on a truly first-ever install with no bundled map (auto-saving its output as `level1`), but otherwise the Level Designer is how you shape what "Start Game" plays: edit the starting dungeon (or `level1` specifically), save, and that's what it plays from then on.
 
-In practice: open the Level Designer, edit the starting dungeon (or `level1` specifically), save — and that's what "Start Game" plays from then on.
-
-## Known gaps
-
-- Only the very first "Start Game" run auto-saves itself as `level1` — there's no in-play "save my current game" flow yet.
+`level1` is one of **two** `LevelData` slots. The other is `savegame` — a **mid-game save** written by the in-game Settings menu (see **[[Saving]]**), resumable from the Main Menu's Continue button or, online, from the lobby's map picker. The `LevelData` format gained `StartingBacon` per player and `Level`/`Exp` per creature (2026-09-08) so a mid-game save round-trips a keeper's bacon and its creatures' progress.

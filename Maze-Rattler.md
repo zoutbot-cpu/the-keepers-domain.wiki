@@ -2,11 +2,11 @@
 
 The third non-Imp creature — a ratman-ish humanoid, per the [[Jail|Rooms#jail]] room's own brief ("attracts the Maze Rattler"). See [[Creatures]] for the rules every creature shares. `MazeRattlerAgent.cs`/`MazeRattlerSpawner.cs` (`Assets/Scripts/Monsters`).
 
-A placeholder capsule copied straight from [[Gremlin]]'s shape and stat block, colored brown, until a real model exists. No prisoner/capture mechanic exists yet for it to actually interact with — this is the creature and its idle wandering only; the actual capture mechanic is driven by the Grab hand and [[Conversion Class|Rooms#conversion-class]], not by Maze Rattler.
+A placeholder capsule (Gremlin's shape, colored brown) until a real model exists. No prisoner/capture mechanic exists yet for it to actually interact with — this is the creature and its idle wandering only; the actual capture mechanic is driven by the Grab hand and [[Conversion Class|Rooms#conversion-class]], not by Maze Rattler.
 
 ## Stats
 
-Same as Gremlin (80 HP, Movespeed 3.5, Strength 15, Attackspeed 0.8) — no design-brief values of its own exist yet, so this reuses Gremlin's placeholders rather than inventing new numbers.
+Its own placeholder block now (2026-09-08 — was a verbatim Gremlin copy): a **fast, fragile skirmisher** — **60 HP** (vs Gremlin's 80), **Movespeed 4.2**, **Strength 14**, **Attackspeed 1.1**, with per-level growth that trades HP scaling for the quickest Movespeed/Attackspeed growth of any creature. Still untuned, just no longer borrowed. See [[Creatures#core-stats]] on per-creature growth.
 
 ## Combat
 

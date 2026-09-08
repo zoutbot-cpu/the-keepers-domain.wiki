@@ -12,11 +12,38 @@ Release notes (below) for what's new; these pages for the game itself, one topic
 
 **Creatures:** [Overview](Creatures) · [Imp](Imp) · [Gremlin](Gremlin) · [Warlock](Warlock) · [Maze Rattler](Maze-Rattler) · [Bean Counter](Bean-Counter) · [Elf](Elf)
 
-**Systems:** [Combat](Combat) · [Multiplayer](Multiplayer) · [Rooms](Rooms) · [Lair](Lair) · [Throne Room](Throne-Room) · [Terrain](Terrain) · [Grid, Jobs & Economy](Grid-Jobs-Economy) · [Level Designer](Level-Designer)
+**Systems:** [Combat](Combat) · [Multiplayer](Multiplayer) · [Rooms](Rooms) · [Lair](Lair) · [Throne Room](Throne-Room) · [Terrain](Terrain) · [Grid, Jobs & Economy](Grid-Jobs-Economy) · [Saving a game](Saving) · [Level Designer](Level-Designer)
 
 ---
 
-## Latest release: "Creature Combat" — v0.0007
+## Latest release: "Multiplayer Lobby + online play" — v0.0008
+
+Two builds now **connect over the internet**. Full detail: **[[Multiplayer#online-v00080]]**.
+
+- Host Game / Join Game open a **lobby** (Netcode for GameObjects 2.13.2 over a Unity **Relay** session — the join code is the room): ready up, host picks the map, host starts.
+- The **client runs the host's real gameplay UI** over a **render-only** world — grid, rooms, creatures (as replicated ghosts), per-keeper HUD all stream from the host, which runs the one authoritative simulation.
+- Client actions round-trip as server RPCs: queue/cancel dig, summon impling, reinforce, sell, recruit, paint bridge.
+- `Tools > Quick Build` drops a zipped Win64 tester build; `level1` is packaged so all clients share the same 96×96 map.
+- **Combat and the full simulation are still host-only** — that's a later milestone (M3).
+
+---
+
+## 2026-09-08 — feature + fix batch
+
+A grab-bag pushed in one day (offline-compile-clean; not yet Editor/MP-verified):
+
+- **Lose-condition** — a [[Throne Room|Throne-Room]] beaten to 0 HP ends the match with a **VICTORY / DEFEAT** screen (`EndScreen`). [[Combat#the-throne-as-a-target]]
+- **Stance editor** — a Settings-menu panel to set each rival keeper's stance, instead of everyone being hard-Aggressive. [[Combat#keeper-stances]]
+- **[[Unholy Ground|Terrain]]** — a new terrain tile (Holy Ground's dark twin, mechanically identical for now); the `[Dev] Terrain` tool now repaints **any** non-room tile freely (+ Place Floor / Place Rock).
+- **[[Maze Rattler|Maze-Rattler]]** got its own stat block — a fast, fragile skirmisher — instead of a Gremlin copy; and every creature's [[per-level growth|Creatures#core-stats]] is hand-differentiated now, not one shared ratio.
+- **`GridMover`** — the ~1500 lines of byte-identical path/move code across the six creature agents pulled into one shared composed component (`Combatant` still has its own copy). [[Creatures#combat]]
+- **Playtest bugs** — jailed prisoners stand upright; a defeated **[[Imp]]** vanishes and refunds its mana instead of dropping a rescuable body; **Rescue Ally / Capture Enemy** became reorderable [[job-priority entries|Grid-Jobs-Economy#the-four-impling-tasks]]; a **[[Jail|Rooms#jail]]** must be placed on pre-dug floor now (it used to auto-dig rock and delete dungeon walls); Imps now **[[contest a rival's border tiles|Grid-Jobs-Economy#contested-claiming-2026-09-08]]**.
+- **Client panels** — the networked client's [[Creatures roster and Tasks list|Multiplayer#client-read-only-panels]] populate now (from creature ghosts + queued-tile flags), and View mode can inspect creatures.
+- **[[Mid-game save|Saving]]** — a Settings-menu "Save game" button + a Main-Menu **Continue** button; online, either player can **pause** and **vote to Save & Quit**, resumable from the lobby's map list.
+
+---
+
+## Release: "Creature Combat" — v0.0007
 
 The first creature-vs-creature fighting pass — **first playtested 2026-09-03**: the core fight loop works (both keepers engage across any claimed floor), numbers still untuned, **jailing flagged for polish**. Full detail: **[[Combat]]**.
 
@@ -29,7 +56,7 @@ The first creature-vs-creature fighting pass — **first playtested 2026-09-03**
 
 ---
 
-## Previous release: "Multiplayer Basics" — v0.0006
+## Release: "Multiplayer Basics" — v0.0006
 
 Splits the single-player gameplay stack into **one per keeper**. This is the *systems* half of multiplayer — **no netcode**, **no opponent AI**. Full detail: **[[Multiplayer]]**.
 
@@ -44,7 +71,7 @@ Splits the single-player gameplay stack into **one per keeper**. This is the *sy
 
 ---
 
-## Earlier release: "Furnished Rooms" — v0.0005
+## Release: "Furnished Rooms" — v0.0005
 
 Four of the nine room types now have real dungeon_pack furniture and floor art instead of primitive-colored cubes, and two long-standing placeholder names got renamed to match: **Chaos Core → Throne Room**, **Bacon Beacon → Tavern**.
 
@@ -73,11 +100,11 @@ Four of the nine room types now have real dungeon_pack furniture and floor art i
 - Reassigning a Structure's (Throne Room/Portal) owner in Edit mode updates the saved data but doesn't yet retint the throne visual live.
 - ~~Bridge is still the one room type excluded from the room-reconstruction path — a saved Bridge tile still loads as a flat placeholder cube.~~ **Reconstruction added later** — `BridgeManager` implements `IRestorableRoomManager` now; a saved bridge tile rebuilds as a real plank mesh. (Still no Bridge authoring tool in the [[Level Designer]].)
 - No "delete a room" tool in the Level Designer yet.
-- Only the very first "Start Game" run auto-saves itself as `level1` — there's no in-play "save my current game" flow yet.
+- ~~No in-play "save my current game" flow.~~ **Added 2026-09-08** — see [[Saving]].
 
 ---
 
-## Earlier release: "Graphical Start" — v0.0004
+## Release: "Graphical Start" — v0.0004
 
 The biggest single jump the project has had: most of the dungeon is no longer flat-colored primitive cubes, and the game now plays on a persistent, editable map instead of a fresh random one every launch.
 
@@ -112,7 +139,7 @@ In practice: open the Level Designer, edit the starting dungeon (or `level1` spe
 - Reassigning a Structure's (Chaos Core/Portal) owner in Edit mode updates the saved data but doesn't yet retint the throne visual live.
 - ~~Bridge is still the one room type excluded from the new room-reconstruction path — a saved Bridge tile still loads as a flat placeholder cube.~~ **Reconstruction added later** (see above).
 - No "delete a room" tool in the Level Designer yet.
-- Only the very first "Start Game" run auto-saves itself as `level1` — there's no in-play "save my current game" flow yet.
+- ~~No in-play "save my current game" flow.~~ **Added 2026-09-08** — see [[Saving]].
 
 ---
 
