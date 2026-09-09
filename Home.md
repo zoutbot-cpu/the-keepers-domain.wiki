@@ -28,15 +28,16 @@ Two builds now **connect over the internet**. Full detail: **[[Multiplayer#onlin
 
 ---
 
-## 2026-09-08 — seed-based map generator
+## 2026-09-08/09 — seed-based map generator
 
 A **fair, seed-reproducible map generator** — `MapGenerator.Generate(MapGenSettings)` builds a `LevelData` (so it rides the existing loaded-level path). Full detail: **[[Map Generation|Map-Generation]]**.
 
 - **Per player:** a [[Throne Room|Throne-Room]] with an attached Portal Room, plus a minimal domain (3×3 Treasury, 4×4 Lair, 4 Imps).
 - **Layout is a grid-aligned rotation of one local template** — 2 players mirror east/west, 3–4 take the map corners.
 - **Resources equal by construction** — a seeded vein bag is rolled once in the local frame and only committed where valid for *every* player's transform, so gold/mana yields match exactly (balanced ~2400 gold ≈ ~2400 mana per player).
+- **Natural water & lava pools** (2026-09-09) — irregular blobs grown by random accretion + a light smooth, same per-transform fairness check as the veins; a pool never touches the kit and always leaves a mineable shore around a vein. [[Terrain]]
 - Reachable from **Main Menu → "Skirmish (generated)"**, the **multiplayer lobby's Procedural map** (now an N-keeper map, was single-keeper), and the **[[Level Designer]]'s "Generate Map" button** (seed + Randomize).
-- Not generated yet: terrain features, the other four economy rooms, fauna, props.
+- Not generated yet: Chasms, Holy/Unholy Ground, the other four economy rooms, fauna, props.
 
 *(offline-compile-clean; not yet Editor/MP-verified)*
 

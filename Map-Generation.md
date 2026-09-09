@@ -1,8 +1,8 @@
 # Map Generation
 
-`MapGenerator.Generate(MapGenSettings)` (`Assets/Scripts/LevelDesigner/MapGenerator.cs`) builds a fair, **seed-reproducible** [`LevelData`](Level-Designer) — one [[Throne Room|Throne-Room]] with an attached Portal Room per player, a minimal starting domain each, and a resource-wall scatter that is *equal between keepers by construction*.
+`MapGenerator.Generate(MapGenSettings)` (`Assets/Scripts/LevelDesigner/MapGenerator.cs`) builds a fair, **seed-reproducible** [`LevelData`](Level-Designer) — one [[Throne Room|Throne-Room]] with an attached Portal Room per player, a minimal starting domain each, a resource-wall scatter, and irregular [[water/lava pools|Terrain]] — all *equal between keepers by construction*.
 
-It emits a `LevelData`, not a live grid, so the result rides every existing load path unchanged: `GameBootstrap.BuildWorld`'s loaded-level branch, per-owner room reconstruction (`RoomReconstruction`), the [[Level Designer]]'s own loader, and JSON [[save/load|Saving]]. New generator features (terrain, fauna, treasure props, the other economy rooms) are just more to add to the same `LevelData`.
+It emits a `LevelData`, not a live grid, so the result rides every existing load path unchanged: `GameBootstrap.BuildWorld`'s loaded-level branch, per-owner room reconstruction (`RoomReconstruction`), the [[Level Designer]]'s own loader, and JSON [[save/load|Saving]]. New generator features (Chasms, fauna, treasure props, the other economy rooms) are just more to add to the same `LevelData`.
 
 ## What it places
 
@@ -34,6 +34,18 @@ Gold-vs-mana yield is balanced by count: a `GoldWall` drops ~200 gold and a `Man
 
 This is a **separate path** from the legacy `GameBootstrap.ScatterResourceWalls` (a fixed-seed per-tile probability roll) that still runs on the truly-from-scratch single-player map.
 
+## Water & lava pools
+
+`WaterPoolsPerPlayer` (3) + `LavaPoolsPerPlayer` (2) bodies per player, grown as **irregular blobs**: random frontier accretion to a target size (`Water/LavaPoolMin/MaxTiles`), then a light smooth — two fill passes round out concavities (a gap with ≥ 3 blob neighbours joins), one shave pass trims the stringy tendrils the raw walk leaves — so they read as natural lakes, not rectangles.
+
+Same fairness rule as the veins: a **whole blob** is only committed if every one of its cells is valid — in bounds, off the border keepout, clear of the kit buffer and vein shore, still plain rock, no cross-transform overlap — for **every** player, then stamped into all of them. It runs *after* the resource scatter, so:
+
+- a pool never laps against the kit — a **2-tile buffer** around every claimed-floor tile (throne / portal / corridors / rooms);
+- every vein keeps a **1-tile mineable shore**, so a lake can't seal a vein off from being dug;
+- pools flow *around* veins rather than burying them.
+
+Both Water and Lava [[gate Imp movement until bridged|Terrain]], so counts stay modest. All tunable on `MapGenerator`.
+
 ## Reachable from three places
 
 All in `GameBootstrap`:
@@ -46,10 +58,10 @@ Generated map size scales with player count: **64 / 80 / 96**.
 
 ## Not generated yet
 
-Terrain features (Water / Lava / Chasm / Holy / Unholy — see [[Terrain]]), the other four economy rooms, fauna, treasure props. Each is just more to add to the same `LevelData`.
+Chasms and Holy / Unholy Ground (see [[Terrain]]), the other four economy rooms, fauna, treasure props. Each is just more to add to the same `LevelData`.
 
 Also: in the Level Designer *preview*, player 2+'s Treasury/Lair render as placeholder cubes (the editor uses one shared room-manager set owned by player 0) — a pre-existing limitation for any multi-owner level, not specific to generated maps. The data is intact; playing or re-saving the map is unaffected.
 
 ---
 
-*Shipped 2026-09-08 (offline-compile-clean; not yet Editor/MP-verified).*
+*Shipped 2026-09-08; water/lava pools added 2026-09-09 (offline-compile-clean; not yet Editor/MP-verified).*
