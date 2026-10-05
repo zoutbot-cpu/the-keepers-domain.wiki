@@ -20,6 +20,7 @@
 - [Saving a game](Saving)
 - [Level Designer](Level-Designer)
 - [Map Generation](Map-Generation)
+- [Fog of War](Fog-of-War)
 
 **Links**
 - [Dev status](https://zoutbot-cpu.github.io/the-keepers-domain/)

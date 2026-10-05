@@ -12,7 +12,7 @@ Release notes (below) for what's new; these pages for the game itself, one topic
 
 **Creatures:** [Overview](Creatures) · [Imp](Imp) · [Gremlin](Gremlin) · [Warlock](Warlock) · [Maze Rattler](Maze-Rattler) · [Bean Counter](Bean-Counter) · [Elf](Elf)
 
-**Systems:** [Combat](Combat) · [Multiplayer](Multiplayer) · [Rooms](Rooms) · [Lair](Lair) · [Throne Room](Throne-Room) · [Terrain](Terrain) · [Grid, Jobs & Economy](Grid-Jobs-Economy) · [Saving a game](Saving) · [Level Designer](Level-Designer) · [Map Generation](Map-Generation)
+**Systems:** [Combat](Combat) · [Multiplayer](Multiplayer) · [Rooms](Rooms) · [Lair](Lair) · [Throne Room](Throne-Room) · [Terrain](Terrain) · [Grid, Jobs & Economy](Grid-Jobs-Economy) · [Saving a game](Saving) · [Level Designer](Level-Designer) · [Map Generation](Map-Generation) · [Fog of War](Fog-of-War)
 
 ---
 
@@ -25,6 +25,17 @@ Two builds now **connect over the internet**. Full detail: **[[Multiplayer#onlin
 - Client actions round-trip as server RPCs: queue/cancel dig, summon impling, reinforce, sell, recruit, paint bridge.
 - `Tools > Quick Build` drops a zipped Win64 tester build; `level1` is packaged so all clients share the same 96×96 map.
 - **Combat and the full simulation are still host-only** — that's a later milestone (M3).
+
+---
+
+## 2026-10-05 — fog of war, liquid & torch visuals, code-review fixes
+
+- **[[Fog of War|Fog-of-War]]** — per-tile Unseen / Explored / Visible for the local keeper. Vision comes from your own minions (5-tile radius, line of sight) plus your claimed territory; undug rock and a rival's whole domain read as solid rock until scouted. Off-grid creatures and the Throne/Portal props hide with it. Settings-menu toggle (default on). Offline, Skirmish, Continue and the multiplayer host — **not the networked client yet**.
+- **Liquids** — water tiles ripple as one continuous surface (`WaterWaveMesh`) with a second scrolling shimmer layer; lava tiles get rising glowing bubbles (`LiquidParticles`) and pulsing cracks. [[Terrain]]
+- **Wall torches** — KayKit `torch_lit` props on roughly 1 in 3 plain Rock walls bordering floor. [[Terrain]]
+- **Code-review fixes** — no error spam when a combat target leaves via the Portal; the unhappy-fighter "can I get home?" pathfind is throttled instead of running every frame; the gameplay log can no longer throw into gameplay (and writes to `persistentDataPath` in builds); saves are written atomically and a corrupt save fails cleanly; the **`[Dev] Terrain` tools are Editor / development-build only** now (a release host ignores the client's paint requests).
+
+*(offline-compile-clean; not yet Editor/MP-verified — the torch placement and liquid effects are the least visually verified)*
 
 ---
 

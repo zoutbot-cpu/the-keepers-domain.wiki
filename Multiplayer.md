@@ -75,5 +75,6 @@ The client has no `KeeperContext`/`BuilderJobBoard`, so `BottomMenuBar`'s panels
 
 - **No opponent AI** — non-local keepers' creatures act autonomously (claim a Lair, eat, train, roam) but nothing *directs* them, so with no other human they never actually fight.
 - **Combat / full-sim networking (M3)** — HP/damage/RNG/faint/capture still resolve host-only. See [[Combat#netcode]].
+- **No [[fog of war|Fog-of-War]] on the client** — only the host gets fog; the client renders the whole map, including the host's domain.
 - **2-player cap**, and `ClientOwnerId = 1` is hardcoded downstream.
 - **Structure owner retint** — reassigning a Throne Room / Portal owner in the [[Level Designer]]'s Edit mode updates saved data but doesn't retint the throne visual live.
