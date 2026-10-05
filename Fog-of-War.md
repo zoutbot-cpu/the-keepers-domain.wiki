@@ -28,7 +28,7 @@ A Mine job can only be queued on a tile that really is Rock, so a job on a fogge
 
 ## Scope
 
-Created by `GameBootstrap.BuildWorld` (offline play, Skirmish, Continue, the **[[Multiplayer]] host**) and by `BuildClientWorld` for the **networked client**. Only the **[[Level Designer]]** never creates one, so it renders everything live. Fog-driven refreshes are visual-only — they never fire `TileChanged` or a network replication delta. Fog is owner-locked: the debug player switcher doesn't re-anchor it.
+Created by `WorldBuilder.BuildWorld` (offline play, Skirmish, Continue, the **[[Multiplayer]] host**) and by `BuildClientWorld` for the **networked client**. Only the **[[Level Designer]]** never creates one, so it renders everything live. Fog-driven refreshes are visual-only — they never fire `TileChanged` or a network replication delta. Fog is owner-locked: the debug player switcher doesn't re-anchor it.
 
 ### On the networked client
 

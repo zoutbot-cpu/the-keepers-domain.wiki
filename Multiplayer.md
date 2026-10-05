@@ -12,7 +12,7 @@ Each player in the loaded roster gets a full **`KeeperContext`** (`Assets/Script
 - the nine [[room|Rooms]] managers (`TreasuryManager` holds *that keeper's* gold)
 - the six creature spawners
 
-— all layered on the **one shared `DungeonGrid`**. `GameBootstrap.BuildWorld` builds a `KeeperContext[]` (exactly one for a freshly generated map, so single-player behaves identically to before) and stores it as `KeeperContext.All`.
+— all layered on the **one shared `DungeonGrid`**. `WorldBuilder.BuildWorld` builds a `KeeperContext[]` (exactly one for a freshly generated map, so single-player behaves identically to before) and stores it as `KeeperContext.All`.
 
 ### Routing
 
@@ -49,7 +49,7 @@ On a multi-player level, `BottomMenuBar` shows a **player switcher** (P1..PN, al
 
 ## Online (v0.0008)
 
-Host Game / Join Game open a **lobby** (Netcode for GameObjects 2.13.2 over a Unity **Relay** session — the join code is the room). Everyone readies up, the host picks the map, and on Start the host builds the one authoritative world (`GameBootstrap.BuildHostGame`); the client gets a **render-only world** — grid, rooms, creatures (as `CreatureNetView` ghosts), and the per-keeper HUD all stream from the host, the client simulating nothing.
+Host Game / Join Game open a **lobby** (Netcode for GameObjects 2.13.2 over a Unity **Relay** session — the join code is the room). Everyone readies up, the host picks the map, and on Start the host builds the one authoritative world (`WorldBuilder.BuildHostGame`); the client gets a **render-only world** — grid, rooms, creatures (as `CreatureNetView` ghosts), and the per-keeper HUD all stream from the host, the client simulating nothing.
 
 - `NetGame` is the session-lifetime networked object: a one-shot tile snapshot to each joining client (throttled — a one-frame full-grid dump overflows a real Relay send window), then per-tile deltas off `DungeonGrid.TileChanged`. `KeeperNetState` mirrors each keeper's gold / mana / bacon / Throne HP + claim/repair job counts for the client HUD.
 - Client **actions** round-trip as server RPCs: queue/cancel dig, summon impling, reinforce, sell, recruit, paint bridge, dev terrain, toggle dig-pause / auto-reinforce.
@@ -65,7 +65,7 @@ The client has no `KeeperContext`/`BuilderJobBoard`, so `BottomMenuBar`'s panels
 
 ### Pause and vote to Save and Quit
 
-`NetGame.Paused` (either player toggles it — host directly, client by RPC) drives `Time.timeScale` on **both** sides, so the host sim and the client render freeze. The bottom bar's **Pause** button (shown only in a networked session) opens `NetPauseScreen`, a modal overlay that hides the rest of the HUD. From it: **Resume**, **Leave (no save)**, or a **Save & Quit vote** — a `NetworkList<ulong>` of voter client-ids against a `PlayerCount` netvar; once every connected player has voted, the host writes the mid-game save (`GameBootstrap.SaveGame` — see [[Saving]]) and everyone drops to the menu. Unpausing clears pending votes; a disconnect prunes that voter.
+`NetGame.Paused` (either player toggles it — host directly, client by RPC) drives `Time.timeScale` on **both** sides, so the host sim and the client render freeze. The bottom bar's **Pause** button (shown only in a networked session) opens `NetPauseScreen`, a modal overlay that hides the rest of the HUD. From it: **Resume**, **Leave (no save)**, or a **Save & Quit vote** — a `NetworkList<ulong>` of voter client-ids against a `PlayerCount` netvar; once every connected player has voted, the host writes the mid-game save (`GameSave.SaveGame` — see [[Saving]]) and everyone drops to the menu. Unpausing clears pending votes; a disconnect prunes that voter.
 
 ### Resuming an online save
 

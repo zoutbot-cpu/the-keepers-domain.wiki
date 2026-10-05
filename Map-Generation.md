@@ -2,7 +2,7 @@
 
 `MapGenerator.Generate(MapGenSettings)` (`Assets/Scripts/LevelDesigner/MapGenerator.cs`) builds a fair, **seed-reproducible** [`LevelData`](Level-Designer) — one [[Throne Room|Throne-Room]] with an attached Portal Room per player, a minimal starting domain each, a resource-wall scatter, and irregular [[water/lava pools|Terrain]] — all *equal between keepers by construction*.
 
-It emits a `LevelData`, not a live grid, so the result rides every existing load path unchanged: `GameBootstrap.BuildWorld`'s loaded-level branch, per-owner room reconstruction (`RoomReconstruction`), the [[Level Designer]]'s own loader, and JSON [[save/load|Saving]]. New generator features (Chasms, fauna, treasure props, the other economy rooms) are just more to add to the same `LevelData`.
+It emits a `LevelData`, not a live grid, so the result rides every existing load path unchanged: `WorldBuilder.BuildWorld`'s loaded-level branch, per-owner room reconstruction (`RoomReconstruction`), the [[Level Designer]]'s own loader, and JSON [[save/load|Saving]]. New generator features (Chasms, fauna, treasure props, the other economy rooms) are just more to add to the same `LevelData`.
 
 ## What it places
 
@@ -32,7 +32,7 @@ A bag of `GoldWallsPerPlayer` / `RegeneratingGoldWallsPerPlayer` / `ManaCrystalW
 
 Gold-vs-mana yield is balanced by count: a `GoldWall` drops ~200 gold and a `ManaCrystalWall` ~100 mana (see [[Grid, Jobs & Economy|Grid-Jobs-Economy#resources]]), so 12 gold walls (~2400) ≈ 24 crystal walls (~2400) per player. `RegeneratingGoldWall` is a small renewable bonus on top, not part of the balance. Tune the three counts on `MapGenerator`.
 
-This is a **separate path** from the legacy `GameBootstrap.ScatterResourceWalls` (a fixed-seed per-tile probability roll) that still runs on the truly-from-scratch single-player map.
+This is a **separate path** from the legacy `WorldBuilder.ScatterResourceWalls` (a fixed-seed per-tile probability roll) that still runs on the truly-from-scratch single-player map.
 
 ## Water & lava pools
 

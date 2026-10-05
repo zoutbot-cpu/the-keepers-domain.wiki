@@ -4,11 +4,11 @@ Two `LevelData` / `LevelFileIO` slots back all persistence (JSON under `Applicat
 
 ## `level1` — the starting template
 
-Bundled in the build (`Resources/Levels/level1.json`). **"Start Game (offline)" always loads this** — a fresh run — and deletes any mid-game save first. `GameBootstrap.SaveStartingLevelAsLevel1` only ever *writes* it on a truly first-ever install with neither a bundled copy nor a save (in practice a no-op now). Edit it in the [[Level Designer]] to change what a fresh game starts from.
+Bundled in the build (`Resources/Levels/level1.json`). **"Start Game (offline)" always loads this** — a fresh run — and deletes any mid-game save first. `WorldBuilder.SaveStartingLevelAsLevel1` only ever *writes* it on a truly first-ever install with neither a bundled copy nor a save (in practice a no-op now). Edit it in the [[Level Designer]] to change what a fresh game starts from.
 
 ## `savegame` — the mid-game save (2026-09-08)
 
-The in-game **Settings menu → "Save game"** button (`GameBootstrap.SaveGame`) snapshots the running world through `CaptureWorldToLevelData` — a throwaway `LevelDesignerSession` does the tile/creature scan (`CaptureLiveCreatures(buildVisual: false)` + `BuildLevelData`), then per keeper from the live `KeeperContext`:
+The in-game **Settings menu → "Save game"** button (`GameSave.SaveGame`) snapshots the running world through `CaptureWorldToLevelData` — a throwaway `LevelDesignerSession` does the tile/creature scan (`CaptureLiveCreatures(buildVisual: false)` + `BuildLevelData`), then per keeper from the live `KeeperContext`:
 
 - gold (`Treasury.TotalGold`), the mana pool (`Throne.MaxMana`), **bacon** (`Tavern.TotalBacon` → new `LevelPlayerData.StartingBacon`)
 - the palette colour index (`LevelDesignerColors.NearestIndex(ctx.Color)`) and the Throne / Portal structure markers

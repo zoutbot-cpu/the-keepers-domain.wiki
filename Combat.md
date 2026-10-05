@@ -36,7 +36,7 @@ Stances are **directional** (P1 can be Friendly toward P2 while P2 is Aggressive
 
 The [[Throne Room|Throne-Room]] is attackable (`IAttackTarget`): **1000 HP, +10/sec regen**, so a lone wanderer can't scratch it — it takes a sustained warband. It carries a scaled-up `CreatureHealthRing` "foot-circle" that's **hidden while at full HP**. Attacking it rallies the owning keeper's nearby idle defenders.
 
-**Reaching 0 HP is that keeper's defeat** (2026-09-08): `ThroneRoom.Defeated` fires once, regen stops, `IsAlive` goes false so attackers lose interest, and `GameBootstrap.HandleThroneDefeated` shows an `EndScreen` overlay — **DEFEAT** if it's the local player's (index 0), **VICTORY** once every rival Throne is also down — with a Main Menu button. On a networked host the outcome is pushed to the client's own `EndScreen` (`NetGame.NotifyMatchOverRpc`). The sim keeps running behind the overlay; it's a result screen, not a pause.
+**Reaching 0 HP is that keeper's defeat** (2026-09-08): `ThroneRoom.Defeated` fires once, regen stops, `IsAlive` goes false so attackers lose interest, and `WorldBuilder.HandleThroneDefeated` shows an `EndScreen` overlay — **DEFEAT** if it's the local player's (index 0), **VICTORY** once every rival Throne is also down — with a Main Menu button. On a networked host the outcome is pushed to the client's own `EndScreen` (`NetGame.NotifyMatchOverRpc`). The sim keeps running behind the overlay; it's a result screen, not a pause.
 
 ## Breaking off (priority)
 
