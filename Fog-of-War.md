@@ -4,7 +4,7 @@ Per-tile fog of war for the **local keeper** (owner 0 offline / on the host, own
 
 ## Three tile states
 
-- **Unseen** — never revealed. Renders as plain unmined Rock, so a dug-out area, a room, a resource vein, a terrain feature — and especially a rival keeper's whole domain — all read as solid rock. Wall decorations (gold nuggets, Chasm spikes, the Holy-Ground star) are hidden too. Fog rock stays **full height even with "Half wall" on**, so squashing your own walls doesn't let you see over the fog. **Your own queued Mine/Reinforce/Construct icons stay drawn**, so you can see what you've selected in the dark.
+- **Unseen** — never revealed. Renders as plain unmined Rock, so a dug-out area, a room, a resource vein, a terrain feature — and especially a rival keeper's whole domain — all read as solid rock. Wall decorations (gold nuggets, Chasm spikes, the Holy-Ground star) are hidden too. Half-wall mode squashes fog rock too — an Unseen tile only ever shows plain Rock and fogged creatures / props are hidden, so a half-height fog plain exposes nothing. (It used to stay full height.) **Your own queued Mine/Reinforce/Construct icons stay drawn**, so you can see what you've selected in the dark.
 - **Explored** — revealed before, no live vision now. Real geometry, dimmed (`FogOfWar.ExploredDim` = 0.6). Fixed structures stay drawn; creatures don't — the "static map" state.
 - **Visible** — a friendly minion has vision right now. Normal render.
 

@@ -13,7 +13,7 @@ Tile types beyond Rock/Floor, each with its own walkability rule (`DungeonGrid.I
 
 - **Water** — each tile's flat quad is swapped for a subdivided grid (`WaterWaveMesh`) whose height follows a two-wave sine sum in world space, so ripples flow across a whole pool rather than stopping at tile borders; a second, differently-scrolling shimmer layer sits on top of the scrolling base map.
 - **Lava** — scrolling base map + pulsing emissive cracks, and every tile gets its own small rising-bubble particle effect (`LiquidParticles`) on a long random timer so pools don't bubble in sync.
-- **Wall torches** — KayKit's `torch_lit` prop on a sparse, deterministic ~1-in-3 subset of plain Rock walls that border Floor (not reinforced / bedrock / resource walls). Assets live in `Resources/Dungeon/Props/`.
+- **Wall torches** — KayKit's `torch_lit` prop on a sparse, deterministic ~1-in-3 subset of **Reinforced** walls that border Floor — a keeper's fortified frontier (no torches on plain rock, bedrock or resource walls). Appears whether the wall is reinforced next to dug floor or floor is dug next to it, and drops with half-wall mode. Assets live in `Resources/Dungeon/Props/`.
 - Fog of war can make any of this read as plain Rock until it's scouted — see [[Fog of War|Fog-of-War]].
 
 All code-generated, offline-compile-clean, not yet checked in the Editor.

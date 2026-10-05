@@ -28,11 +28,20 @@ Two builds now **connect over the internet**. Full detail: **[[Multiplayer#onlin
 
 ---
 
+## 2026-10-05 (later) — view defaults & torches
+
+- **Half wall** and **Square select** now default **on**. Half wall lowers *every* wall, unexplored fog rock included (it used to keep fog rock full height), and every keeper's Jail rather than just the active one's.
+- **Wall torches** now stand only on **Reinforced** walls bordering floor, and drop with half-wall mode. [[Terrain]]
+
+*(offline-compile-clean; not yet Editor-verified)*
+
+---
+
 ## 2026-10-05 — fog of war, liquid & torch visuals, code-review fixes
 
 - **[[Fog of War|Fog-of-War]]** — per-tile Unseen / Explored / Visible for the local keeper. Vision comes from your own minions (5-tile radius, line of sight) plus your claimed territory; undug rock and a rival's whole domain read as solid rock until scouted. Off-grid creatures and the Throne/Portal props hide with it. Settings-menu toggle (default on; hidden in online matches outside dev builds). Offline, Skirmish, Continue, the multiplayer host **and the networked client** (client-side vision from its creature ghosts — visual only, the host still sends everything). Inspect no longer reveals what the fog hides.
 - **Liquids** — water tiles ripple as one continuous surface (`WaterWaveMesh`) with a second scrolling shimmer layer; lava tiles get rising glowing bubbles (`LiquidParticles`) and pulsing cracks. [[Terrain]]
-- **Wall torches** — KayKit `torch_lit` props on roughly 1 in 3 plain Rock walls bordering floor. [[Terrain]]
+- **Wall torches** — KayKit `torch_lit` props on roughly 1 in 3 wall faces bordering floor (plain Rock at first; Reinforced walls only since the later update above). [[Terrain]]
 - **Under the hood** — A* pathfinding rewritten (~85× faster on a 96×96 map, no per-call allocations); the five monster agents now share one `MonsterAgent` base and the room managers one `RoomPlacement` helper (~4,000 duplicated lines removed, behavior unchanged). `GameBootstrap` is split into `GameBootstrap` (entry + menus), `WorldBuilder`, `ClientWorldBuilder`, `LevelDesignerBootstrap`, `GameSave` and `SceneSetup`, and `DungeonGrid` into partial-class files by concern (`.Jobs`, `.Painting`, `.Visuals`, `.QueuedIcons`, `.Decorations`) — pure moves.
 - **Code-review fixes** — no error spam when a combat target leaves via the Portal; the unhappy-fighter "can I get home?" pathfind is throttled instead of running every frame; the gameplay log can no longer throw into gameplay (and writes to `persistentDataPath` in builds); saves are written atomically and a corrupt save fails cleanly; the **`[Dev] Terrain` tools are Editor / development-build only** now (a release host ignores the client's paint requests).
 
