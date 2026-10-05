@@ -1,6 +1,6 @@
 # Fog of War
 
-Per-tile fog of war for the **local keeper (owner 0)** — `Assets/Scripts/Grid/FogOfWar.cs`. Landed 2026-10-05 (offline-compile-clean; not yet Editor/MP-verified).
+Per-tile fog of war for the **local keeper** (owner 0 offline / on the host, owner 1 on the networked client) — `Assets/Scripts/Grid/FogOfWar.cs`. Landed 2026-10-05, extended to the networked client the same day (offline-compile-clean; not yet Editor/MP-verified).
 
 ## Three tile states
 
@@ -28,12 +28,24 @@ A Mine job can only be queued on a tile that really is Rock, so a job on a fogge
 
 ## Scope
 
-Created by `GameBootstrap.BuildWorld`: offline play, Skirmish, Continue, and the **[[Multiplayer]] host**. The networked **client** and the **[[Level Designer]]** never create one, so they render everything live. Fog-driven refreshes are visual-only — they never fire `TileChanged` or a network replication delta. Fog is owner-0-locked: the debug player switcher doesn't re-anchor it.
+Created by `GameBootstrap.BuildWorld` (offline play, Skirmish, Continue, the **[[Multiplayer]] host**) and by `BuildClientWorld` for the **networked client**. Only the **[[Level Designer]]** never creates one, so it renders everything live. Fog-driven refreshes are visual-only — they never fire `TileChanged` or a network replication delta. Fog is owner-locked: the debug player switcher doesn't re-anchor it.
 
-A **"Fog of war"** toggle in the Settings menu (default on, shown only when fog exists) turns it off and returns the map to a live render immediately.
+### On the networked client
+
+The client runs no simulation, so its fog takes vision from its own replicated creature ghosts (`CreatureNetView.All`, filtered by owner) instead of the host-only agent rosters, plus its claimed territory as usual. Its Throne Room isn't pre-seeded (the coord replicates later; claimed territory covers it), and it never clears queued-job flags itself — those are the host's state, and the host already validates every request. Client ghosts, Throne/Portal props and health rings all hide through the same hooks as on the host.
+
+**The client's fog is visual only:** the host still sends the whole map and every creature, so a modified client could see through it. Not sending hidden state at all (interest management) is a later netcode job.
+
+## Inspecting
+
+View-mode Inspect respects fog: an Unseen tile only reads "Unexplored rock", and a creature is only inspectable where a minion can see it right now.
+
+## Toggle
+
+A **"Fog of war"** toggle in the Settings menu (default on, shown only when fog exists) turns it off and returns the map to a live render immediately. In an **online match** it's hidden outside the Editor / a development build, since turning fog off there would be a free map hack.
 
 ## Not done
 
-- **No fog on the networked client** — the client sees the whole map, including the host's domain.
+- **Client fog is visual only** — the host still replicates hidden tiles and creatures (no interest management yet).
 - Room decorations aren't individually fog-hidden.
 - Fog doesn't follow the debug player switcher.
