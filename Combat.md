@@ -4,7 +4,7 @@ The first creature-vs-creature fighting system (v0.0007). It generalizes the wal
 
 **First playtested 2026-09-03** — the core fight loop holds up (both keepers engage across any claimed floor; the fight → faint → haul chain runs), but the numbers are untuned and **jailing was flagged as rough** (capture flow / prisoner handling — deferred). Every value below is still a placeholder.
 
-Because every keeper defaults to **Aggressive** toward every other, combat only actually happens on a **multi-keeper level** — reached today via the [[debug player switcher|Multiplayer#local-player--debug-switcher]] or an [[online session|Multiplayer#online-v00080]], until an AI opponent exists. The **Settings menu has a stance editor** now (2026-09-08 — one row per rival keeper, Aggressive/Neutral/Friendly; flip keepers with the switcher to set the other direction), so a keeper no longer has to stay hard-Aggressive.
+Because every keeper defaults to **Aggressive** toward every other, combat only actually happens on a **multi-keeper level** — reached today via the [[debug player switcher|Multiplayer#local-player--debug-switcher]] an [[online session|Multiplayer#online-v00080]], or against the [[AI opponent|AI-Opponent]] (Skirmish / Start Game). The **Settings menu has a stance editor** now (2026-09-08 — one row per rival keeper, Aggressive/Neutral/Friendly; flip keepers with the switcher to set the other direction), so a keeper no longer has to stay hard-Aggressive.
 
 ## Keeper stances
 

@@ -12,7 +12,7 @@ Release notes (below) for what's new; these pages for the game itself, one topic
 
 **Creatures:** [Overview](Creatures) · [Imp](Imp) · [Gremlin](Gremlin) · [Warlock](Warlock) · [Maze Rattler](Maze-Rattler) · [Bean Counter](Bean-Counter) · [Elf](Elf)
 
-**Systems:** [Combat](Combat) · [Multiplayer](Multiplayer) · [Rooms](Rooms) · [Lair](Lair) · [Throne Room](Throne-Room) · [Terrain](Terrain) · [Grid, Jobs & Economy](Grid-Jobs-Economy) · [Saving a game](Saving) · [Level Designer](Level-Designer) · [Map Generation](Map-Generation) · [Fog of War](Fog-of-War)
+**Systems:** [Combat](Combat) · [Multiplayer](Multiplayer) · [Rooms](Rooms) · [Lair](Lair) · [Throne Room](Throne-Room) · [Terrain](Terrain) · [Grid, Jobs & Economy](Grid-Jobs-Economy) · [Saving a game](Saving) · [Level Designer](Level-Designer) · [Map Generation](Map-Generation) · [Fog of War](Fog-of-War) · [AI Opponent](AI-Opponent)
 
 ---
 
@@ -25,6 +25,18 @@ Two builds now **connect over the internet**. Full detail: **[[Multiplayer#onlin
 - Client actions round-trip as server RPCs: queue/cancel dig, summon impling, reinforce, sell, recruit, paint bridge.
 - `Tools > Quick Build` drops a zipped Win64 tester build; `level1` is packaged so all clients share the same 96×96 map.
 - **Combat and the full simulation are still host-only** — that's a later milestone (M3).
+
+---
+
+## 2026-10-06 — AI opponent
+
+Rival keepers flagged AI — **Skirmish's P2 and Start Game's P2** — are now actually played. Full detail: **[[AI Opponent|AI-Opponent]]**.
+
+- Summons Imps, recruits, works through a room build order (picks a site near its Throne, digs it out, builds when it can pay), expands toward gold / mana veins, and reinforces its outer shell.
+- At 6 creatures it **digs a tunnel to your Throne and marches its army in**; creatures fight on the way and siege the Throne. Retreats at 2.
+- Plays through the same command interface as the player — no cheats. New `MonsterAgent.OrderAssault` march order (reusable for a player attack-command).
+
+*(offline-compile-clean; not yet Editor-verified — all tuning first guesses)*
 
 ---
 

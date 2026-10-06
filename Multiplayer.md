@@ -73,7 +73,6 @@ The client has no `KeeperContext`/`BuilderJobBoard`, so `BottomMenuBar`'s panels
 
 ## Not done
 
-- **No opponent AI** — non-local keepers' creatures act autonomously (claim a Lair, eat, train, roam) but nothing *directs* them, so with no other human they never actually fight.
 - **Combat / full-sim networking (M3)** — HP/damage/RNG/faint/capture still resolve host-only. See [[Combat#netcode]].
 - **Client [[fog of war|Fog-of-War]] is visual only** — the client has its own fog now, but the host still sends the whole map and every creature, so a modified client could see through it (no interest management yet).
 - **2-player cap**, and `ClientOwnerId = 1` is hardcoded downstream.

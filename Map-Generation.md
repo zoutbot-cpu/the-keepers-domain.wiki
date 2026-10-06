@@ -50,7 +50,7 @@ Both Water and Lava [[gate Imp movement until bridged|Terrain]], so counts stay 
 
 All in `GameBootstrap`:
 
-- **Main Menu → "Skirmish (generated)"** — offline, 2 keepers, random seed (logged to the console). No opponent AI exists yet, so the rival's creatures just run their own autonomous behaviour — combat still triggers on contact, since keepers default to Aggressive.
+- **Main Menu → "Skirmish (generated)"** — offline, 2 keepers, random seed (logged to the console). The rival is played by the [[AI opponent|AI-Opponent]].
 - **Multiplayer lobby → Procedural map** — `BuildHostGame` now generates an N-keeper map for the connected player count. Previously the Procedural option built a single-keeper `BuildWorld(null)` world. (The [[lobby|Multiplayer#online-v00080]] is still 2-player capped.)
 - **[[Level Designer]] → Level Properties → "Generate Map"** — a seed field (+ Randomize) and a button that loads the generated `LevelData` straight into the editor to inspect, tweak, and save under its own name (then play it via the lobby's map picker, or export it as `level1`).
 
